@@ -8,7 +8,8 @@ export const StartScreen: React.FC<{
     onStart: (night: number) => void;
     onCustom: () => void;
     onBattleMode: () => void;
-}> = ({ onStart, onCustom, onBattleMode }) => (
+    onPlayroom: () => void;
+}> = ({ onStart, onCustom, onBattleMode, onPlayroom }) => (
     <div className="h-screen w-full bg-black flex flex-col items-center justify-center relative overflow-hidden font-mono text-slate-200">
         <StaticOverlay />
         <div className="z-10 text-center space-y-6 animate-in fade-in duration-1000">
@@ -31,12 +32,18 @@ export const StartScreen: React.FC<{
                 </button>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center px-4">
                 <button
                     onClick={onBattleMode}
                     className="px-10 py-4 bg-red-900 border-2 border-red-500 text-white font-bold hover:bg-red-800 hover:border-red-400 hover:shadow-[0_0_20px_red] transition-all text-2xl tracking-widest animate-pulse"
                 >
                     BATTLE MODE
+                </button>
+                <button
+                    onClick={onPlayroom}
+                    className="px-10 py-4 bg-cyan-950 border-2 border-cyan-400 text-cyan-100 font-bold hover:bg-cyan-900 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] transition-all text-2xl tracking-widest"
+                >
+                    PLAYROOM
                 </button>
             </div>
         </div>

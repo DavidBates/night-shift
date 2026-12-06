@@ -7,6 +7,7 @@ import { Office } from './components/Office';
 import { CameraSystem } from './components/CameraSystem';
 import { StartScreen, CustomSetupScreen, NightIntro, Jumpscare, WinScreen, EndingScreen, KeypadScreen } from './components/Screens';
 import { BattleMode } from './components/BattleMode';
+import { PlayroomMode } from './components/PlayroomMode';
 
 // Google Analytics helper function
 // Declare gtag function type for TypeScript
@@ -644,7 +645,7 @@ const NightShift = () => {
     // --- Main Views ---
 
     if (view === 'start') {
-        return <StartScreen onStart={startNightSequence} onCustom={() => setView('custom_setup')} onBattleMode={() => setView('battle_mode')} />;
+        return <StartScreen onStart={startNightSequence} onCustom={() => setView('custom_setup')} onBattleMode={() => setView('battle_mode')} onPlayroom={() => setView('playroom')} />;
     }
 
     if (view === 'custom_setup') {
@@ -673,6 +674,10 @@ const NightShift = () => {
 
     if (view === 'battle_mode') {
         return <BattleMode onExit={returnToTitle} />;
+    }
+
+    if (view === 'playroom') {
+        return <PlayroomMode onExit={returnToTitle} />;
     }
 
     // --- GAME UI ---
